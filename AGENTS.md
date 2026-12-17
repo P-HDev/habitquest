@@ -49,11 +49,12 @@ Para criar a issue, rode `/issue-criar`: escreve para agente (exemplo, critério
 Na aba da issue rode `/issue <nº>`: cria a branch, chama o analista (obrigatório se houver API/doc externa), faz TDD, chama o revisor e abre o PR. Merge e deploy são do usuário.
 `infra` e `deploy` só em sessão própria (`claude --agent infra|deploy`), com aprovação humana para mudar estado.
 
-- Hosts e comandos que `infra` pode usar: a definir (sem infra documentada).
+- Hosts e comandos que `infra` pode usar: via skill `infra-ssh` (se aplicável; sem infra documentada hoje).
 - Script de deploy e healthcheck: a definir; healthcheck da API é `GET /health`.
-- Não use `@import` neste arquivo: Antigravity e dsh leem o texto literal.
+- Não use `@import` neste arquivo: Antigravity e dsh leem o texto literal. Nunca leia/edite `.env*`, `*.pem`, `*.key` ou chaves SSH.
 
-## Fluxo
+## Fluxo rápido (só `main` + worktree)
 
-issue → branch → TDD → PR pequeno (template em `.github/pull_request_template.md`) → CI verde → deploy.
+- **Branch única:** `main` (sem `develop`/`release`). Toda mudança (feature ou bug) nasce em `feature/<N>-<slug>` (ou `feature/<slug>` sem issue) em `git worktree` própria a partir de `origin/main` → TDD → revisão em contexto limpo → PR pequeno (`.github/pull_request_template.md`) para `main` → CI verde → merge humano → apagar branch e worktree após confirmar `merged_at` (`fluxo-desenvolvimento`).
+- Nunca push direto em `main`, nunca `--no-verify`, nunca `git push --force`.
 Decisões duráveis: `docs/adr/`. Visão e roadmap: `HABITQUEST.md`.

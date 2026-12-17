@@ -3,7 +3,6 @@ name: issue-criar
 description: Escreve e abre uma issue do GitHub pronta para agente (problema, exemplo, critério de pronto, onde mexer). Use quando o usuário pedir /issue-criar, "criar issue", "abrir issue" ou descrever uma tarefa para virar issue.
 disable-model-invocation: true
 ---
-
 A issue é o prompt do agente que vai executá-la: escreva para ele entender sozinho. Curta (até ~300 palavras), um PR por issue. Issue longa ou dependente de link externo piora o resultado.
 
 1. Se faltar o essencial (o quê, para quem, o que é "pronto"), faça perguntas numeradas e espere a resposta. Não assuma.
